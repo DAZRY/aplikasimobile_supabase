@@ -46,10 +46,6 @@ class _MyHomePageState extends State<MyHomePage> {
         await supabase.storage.from('bucket_image').upload(filePath, file);
       }
 
-      final file = File(picked.path);
-
-      await supabase.storage.from('bucket_image').upload(filePath, file);
-
       final publicUrl = supabase.storage
           .from('bucket_image')
           .getPublicUrl('uploads/$fileName');
