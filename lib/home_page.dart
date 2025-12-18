@@ -34,7 +34,7 @@ class _MyHomePageState extends State<MyHomePage> {
         final bytes = await picked.readAsBytes();
 
         await supabase.storage
-            .from('bucket_images')
+            .from('bucket_image')
             .uploadBinary(
               filePath,
               bytes,
@@ -43,15 +43,15 @@ class _MyHomePageState extends State<MyHomePage> {
       } else {
         final file = File(picked.path);
 
-        await supabase.storage.from('bucket_images').upload(filePath, file);
+        await supabase.storage.from('bucket_image').upload(filePath, file);
       }
 
       final file = File(picked.path);
 
-      await supabase.storage.from('bucket_images').upload(filePath, file);
+      await supabase.storage.from('bucket_image').upload(filePath, file);
 
       final publicUrl = supabase.storage
-          .from('bucket_images')
+          .from('bucket_image')
           .getPublicUrl('uploads/$fileName');
 
       setState(() {
