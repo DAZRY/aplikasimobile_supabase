@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test_supabase/home_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'home_page.dart';
 
 const supabaseURL = 'https://agjqdfzzvnannbojxhwl.supabase.co';
 const supabaseKey =
